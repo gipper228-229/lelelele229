@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой первый Ютуб c нормальным комьюнити - День 4</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Мой первый Ютуб с мозгами</h1>
+    <p>Сегодня я научился заливать видосы на Ютуб и получать ответочку.</p>
+
+    <form method="post">
+        <label for="message">Хочешь синего Хаги Ваги?</label><br>
+        <textarea id="message" name="message" rows="4" cols="50"
+                placeholder="Про негров шутка была хороша.."></textarea><br>
+        <button type="submit">Опубликовать</button>
+    </form>
+
+    {% if recommendation %}
+    <div class="result">
+        <h3>Рекомендация комьюнити:</h3>
+        <p>{{ recommendation|safe }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
